@@ -1,0 +1,366 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">import React, { useState, useEffect } from 'react';</p>
+<p class="p1">import {<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>Bell, Key, MapPin, Settings, Play, Bookmark,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>ArrowUpRight, CheckCircle, Bluetooth, TriangleAlert,<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">  </span>Volume2, Mic, ChevronLeft, Pause</p>
+<p class="p1">} from 'lucide-react';</p>
+<p class="p2"><br></p>
+<p class="p1">export default function App() {</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [currentScreen, setCurrentScreen] = useState('lock');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [isPlaying, setIsPlaying] = useState(false);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const [isSaved, setIsSaved] = useState(false);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Helper to reset states when changing screens</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const navigate = (screen) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setIsPlaying(false);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>setCurrentScreen(screen);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 1. Lock Screen (Push Notification)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const LockScreen = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="flex flex-col h-full w-full bg-gray-900 bg-cover bg-center relative" style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1545459720-aac8509eb02c?q=80&amp;w=1000&amp;auto=format&amp;fit=crop")' }}&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="absolute inset-0 bg-black bg-opacity-60"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="relative z-10 flex-1 p-6 flex flex-col pt-20"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="text-center mb-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h1 className="text-7xl font-bold text-white mb-2"&gt;10:00&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-xl text-gray-200"&gt;Sunday, 16 July&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>{/* The Push Notification */}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>onClick={() =&gt; navigate('noticeDetail')}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>className="bg-gray-900 bg-opacity-95 border-2 border-yellow-400 rounded-2xl p-4 text-left shadow-lg transform transition active:scale-95"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex items-center gap-3 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;TriangleAlert className="text-yellow-400 w-8 h-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span className="text-yellow-400 font-bold text-lg"&gt;Smart Housing Alert&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-white text-xl font-bold"&gt;⚠️ Building Water Outage&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-gray-300 mt-1"&gt;Tap to listen to this important notice.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="mt-auto text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-gray-300 font-bold animate-pulse mb-4"&gt;Swipe up to unlock&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>onClick={() =&gt; navigate('home')}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>className="w-16 h-2 bg-white rounded-full mx-auto"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 2. Home Dashboard</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const HomeScreen = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="flex flex-col h-full bg-gray-950 p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 className="text-3xl font-bold text-white mt-12 mb-8 border-b-2 border-gray-800 pb-4"&gt;Smart Estate B2&lt;/h1&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="grid grid-cols-1 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('noticeList')} className="flex items-center gap-6 bg-blue-600 p-6 rounded-3xl active:scale-95 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Bell className="w-12 h-12 text-white" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-2xl font-bold text-white"&gt;Voice Notices&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-blue-200"&gt;1 New Alert&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('digitalKey')} className="flex items-center gap-6 bg-purple-600 p-6 rounded-3xl active:scale-95 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Key className="w-12 h-12 text-white" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-2xl font-bold text-white"&gt;Digital Key&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-purple-200"&gt;Hands-free entry&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('voiceMap')} className="flex items-center gap-6 bg-emerald-600 p-6 rounded-3xl active:scale-95 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;MapPin className="w-12 h-12 text-white" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-2xl font-bold text-white"&gt;Voice Map&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-emerald-200"&gt;Navigate the estate&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('settings')} className="flex items-center gap-6 bg-gray-800 p-6 rounded-3xl active:scale-95 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Settings className="w-12 h-12 text-white" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-2xl font-bold text-white"&gt;Accessibility&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p className="text-gray-400"&gt;Speech &amp; Display&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 3. Notice List</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const NoticeListScreen = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="flex flex-col h-full bg-gray-950"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="p-6 bg-gray-900 flex items-center gap-4 mt-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('home')}&gt;&lt;ChevronLeft className="w-10 h-10 text-white" /&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 className="text-3xl font-bold text-white"&gt;Notices&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="p-4 flex flex-col gap-4 overflow-y-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('noticeDetail')} className="bg-gray-800 border-l-8 border-yellow-400 p-6 rounded-xl text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex justify-between items-start mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-2xl font-bold text-white"&gt;Water Outage&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Volume2 className="text-yellow-400 w-8 h-8 animate-pulse" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-gray-400 text-lg"&gt;July 16 • High Priority&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button className="bg-gray-800 border-l-8 border-gray-600 p-6 rounded-xl text-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-2xl font-bold text-white"&gt;Elevator Maintenance&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-gray-400 text-lg"&gt;July 12 • Block A&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 4. Voice Notice Detail (Your task!)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const NoticeDetailScreen = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="flex flex-col h-full bg-gray-950"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="p-6 mt-8 flex items-center justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('noticeList')}&gt;&lt;ChevronLeft className="w-10 h-10 text-white" /&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;TriangleAlert className="text-yellow-400 w-10 h-10" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="px-8 flex-1 flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 className="text-4xl font-bold text-center text-white mb-10"&gt;Building Water Outage&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>{/* Big Play Button */}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>onClick={() =&gt; setIsPlaying(!isPlaying)}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>className={`w-48 h-48 rounded-full flex justify-center items-center shadow-2xl transition-all transform active:scale-95 ${isPlaying ? 'bg-blue-600 shadow-blue-500/50' : 'bg-green-500 shadow-green-500/50'}`}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{isPlaying ? &lt;Pause className="w-24 h-24 text-white" /&gt; : &lt;Play className="w-24 h-24 text-white ml-4" /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>{/* Audio Waveform Simulation */}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="h-16 flex items-center justify-center gap-2 mt-10 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{[1, 2, 3, 4, 5, 6, 7].map((bar) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>key={bar}<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">              </span>className={`w-3 bg-blue-400 rounded-full transition-all duration-150 ${isPlaying ? 'animate-pulse' : 'h-2'}`}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>style={{ height: isPlaying ? `${Math.random() * 40 + 20}px` : '8px', animationDelay: `${bar * 0.1}s` }}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p className="text-xl text-gray-300 text-center mb-auto leading-relaxed font-medium"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>"Attention residents. Water supply will be suspended on July 16th from 10:00 AM to 2:00 PM for pipe maintenance."</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>{/* Save for later button */}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">          </span>onClick={() =&gt; setIsSaved(!isSaved)}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>className={`w-full py-6 rounded-2xl flex items-center justify-center gap-4 mb-8 text-2xl font-bold transition ${isSaved ? 'bg-yellow-500 text-gray-900' : 'bg-gray-800 text-white border-2 border-gray-700'}`}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Bookmark className={`w-8 h-8 ${isSaved ? 'fill-current' : ''}`} /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{isSaved ? 'Saved to Bookmarks' : 'Save for Later'}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 5. Digital Key (Scanning)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const DigitalKeyScreen = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>useEffect(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (currentScreen === 'digitalKey') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const timer = setTimeout(() =&gt; navigate('digitalKeySuccess'), 3000);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return () =&gt; clearTimeout(timer);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}, [currentScreen]);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="flex flex-col h-full bg-gray-950 items-center justify-center p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="relative"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="absolute inset-0 bg-blue-500 rounded-full blur-3xl opacity-20 animate-pulse"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="w-64 h-64 bg-gray-900 rounded-full border-4 border-blue-500 flex items-center justify-center relative z-10 shadow-[0_0_50px_rgba(59,130,246,0.5)]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Bluetooth className="w-32 h-32 text-blue-400 animate-bounce" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 className="text-3xl font-bold text-white mt-16 text-center"&gt;Approaching Gate...&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p className="text-xl text-gray-400 mt-4 text-center"&gt;Hands-free unlocking active. Please stand near the scanner.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('home')} className="mt-16 text-gray-500 text-lg underline"&gt;Cancel&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 6. Digital Key (Success)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const DigitalKeySuccessScreen = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="flex flex-col h-full bg-green-600 items-center justify-center p-8 transition-colors duration-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;CheckCircle className="w-48 h-48 text-white mb-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 className="text-5xl font-bold text-white text-center"&gt;Access Granted&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p className="text-2xl text-green-100 mt-6 text-center font-bold"&gt;Main Entrance Open&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Visual audio cue */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="flex items-center gap-2 mt-12"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;Volume2 className="w-8 h-8 text-white" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;span className="text-white text-xl"&gt;"Gate Opened"&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onClick={() =&gt; navigate('home')} className="mt-24 bg-white text-green-700 px-12 py-4 rounded-full text-2xl font-bold shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Done</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 7. Voice Map Setup</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const VoiceMapScreen = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="flex flex-col h-full bg-gray-950"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">       </span>&lt;div className="p-6 mt-8 flex items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('home')}&gt;&lt;ChevronLeft className="w-10 h-10 text-white" /&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 className="text-3xl font-bold text-white"&gt;Voice Map&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="px-6 mt-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="bg-gray-900 border-2 border-gray-700 rounded-3xl p-8 flex flex-col items-center justify-center gap-6 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="bg-blue-600 p-6 rounded-full animate-pulse"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;Mic className="w-16 h-16 text-white" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-2xl text-white font-bold text-center"&gt;Speak your destination&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-gray-400 text-lg"&gt;"Take me to the mailbox"&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 className="text-xl font-bold text-gray-500 mb-4 uppercase tracking-wider"&gt;Quick Routes&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="flex flex-col gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onClick={() =&gt; navigate('navigationActive')} className="bg-gray-800 p-6 rounded-2xl flex justify-between items-center active:scale-95"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span className="text-2xl font-bold text-white"&gt;Lobby Mailbox&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span className="bg-emerald-600 text-white px-3 py-1 rounded text-sm font-bold"&gt;Safest&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 8. Active Navigation</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const NavigationActiveScreen = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="flex flex-col h-full bg-gray-950"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="p-6 mt-8 flex justify-between items-center border-b-2 border-gray-800 pb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-yellow-400 font-bold text-lg mb-1"&gt;Navigating to&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h1 className="text-4xl font-bold text-white"&gt;Mailbox&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="flex flex-col items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;Bluetooth className="w-8 h-8 text-green-500 mb-1" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span className="text-green-500 text-xs font-bold uppercase"&gt;Connected&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="flex-1 flex flex-col items-center justify-center px-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ArrowUpRight className="w-64 h-64 text-emerald-500 mb-12" /&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>{/* Audio Waveform */}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="h-12 flex items-center justify-center gap-2 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{[1, 2, 3, 4, 5].map((bar) =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div key={bar} className="w-4 bg-yellow-400 rounded-full animate-bounce" style={{ height: `${Math.random() * 30 + 10}px`, animationDelay: `${bar * 0.1}s` }}&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>))}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="bg-gray-900 border-2 border-emerald-500 rounded-2xl p-6 w-full text-center shadow-[0_0_30px_rgba(16,185,129,0.2)]"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-3xl font-bold text-white leading-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>The mailbox is at your 3 o'clock position.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p className="text-emerald-400 font-bold text-2xl mt-4"&gt;10 steps remaining.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="p-6 bg-gray-900"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('navigationWarning')} className="w-full bg-red-600 py-6 rounded-full text-2xl font-bold text-white active:scale-95 shadow-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>End Navigation</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// 9. Navigation Warning (Off Route)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const NavigationWarningScreen = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="flex flex-col h-full bg-yellow-500 p-8 justify-center items-center text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;TriangleAlert className="w-48 h-48 text-gray-900 mb-8 animate-pulse" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1 className="text-5xl font-black text-gray-900 uppercase tracking-tight mb-6"&gt;Off Route Warning&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p className="text-3xl font-bold text-gray-900 mb-12 leading-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>"Ding Ding! You have deviated from the path. Stop walking."</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">      </span></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button onClick={() =&gt; navigate('navigationActive')} className="w-full bg-gray-900 text-white py-6 rounded-full text-2xl font-bold shadow-2xl mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>Re-plan Route</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Settings Dashboard</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const SettingsScreen = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="flex flex-col h-full bg-gray-950"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="p-6 mt-8 flex items-center gap-4 border-b-2 border-gray-800 pb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onClick={() =&gt; navigate('home')}&gt;&lt;ChevronLeft className="w-10 h-10 text-white" /&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 className="text-3xl font-bold text-white"&gt;Accessibility&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="p-6 flex flex-col gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="bg-gray-900 p-6 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-2xl font-bold text-white mb-6"&gt;Voice-Over Speed&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex justify-between items-center gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span className="text-white text-xl"&gt;Slow&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;input type="range" className="flex-1 accent-blue-500 h-3 bg-gray-700 rounded-lg appearance-none cursor-pointer" defaultValue="50" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span className="text-white text-xl"&gt;Fast&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="bg-gray-900 p-6 rounded-2xl"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2 className="text-2xl font-bold text-white mb-6"&gt;High Contrast Mode&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div className="flex justify-between items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span className="text-xl text-gray-300"&gt;Enhance colors&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="w-16 h-8 bg-blue-600 rounded-full flex items-center p-1 justify-end"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div className="w-6 h-6 bg-white rounded-full"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div className="min-h-screen bg-gray-800 flex items-center justify-center p-4 font-sans"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>{/* Mobile Phone Mockup Frame */}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div className="w-[414px] h-[896px] bg-black rounded-[3rem] p-2 shadow-2xl relative shrink-0"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>{/* Screen Content */}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div className="bg-gray-950 w-full h-full rounded-[2.5rem] overflow-hidden relative border-4 border-black"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen === 'lock' &amp;&amp; &lt;LockScreen /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen === 'home' &amp;&amp; &lt;HomeScreen /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen === 'noticeList' &amp;&amp; &lt;NoticeListScreen /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen === 'noticeDetail' &amp;&amp; &lt;NoticeDetailScreen /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen === 'digitalKey' &amp;&amp; &lt;DigitalKeyScreen /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen === 'digitalKeySuccess' &amp;&amp; &lt;DigitalKeySuccessScreen /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen === 'voiceMap' &amp;&amp; &lt;VoiceMapScreen /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen === 'navigationActive' &amp;&amp; &lt;NavigationActiveScreen /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen === 'navigationWarning' &amp;&amp; &lt;NavigationWarningScreen /&gt;}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen === 'settings' &amp;&amp; &lt;SettingsScreen /&gt;}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>{/* Persistent Home Indicator */}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>{currentScreen !== 'lock' &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="absolute bottom-2 inset-x-0 flex justify-center pb-2 z-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button onClick={() =&gt; navigate('home')} className="w-32 h-1.5 bg-gray-500 hover:bg-white rounded-full transition-colors"&gt;&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>);</p>
+<p class="p1">}</p>
+</body>
+</html>
